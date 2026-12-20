@@ -1,0 +1,96 @@
+:root {
+  --edge: #efc24f;
+  --mid: #fbdc70;
+  --glow: #fff0a8;
+  --ink: #6b4a1f;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 38%, var(--glow) 0%, var(--mid) 50%, var(--edge) 100%) fixed;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 720px;
+  padding: 1rem;
+}
+
+#garden {
+  width: 100%;
+  max-height: 68vh;
+  overflow: visible;
+  transform-origin: 50% 99%;
+  animation: sway 8s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-0.8deg); }
+  50%      { transform: rotate(0.8deg); }
+}
+
+.note {
+  margin: 0.4rem 0 1rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  text-transform: lowercase;
+  letter-spacing: 0.18em;
+  font-size: clamp(1.2rem, 4vw, 1.7rem);
+  color: var(--ink);
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.6);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 2s ease, transform 2s ease;
+}
+
+.note.show { opacity: 1; transform: none; }
+
+#replay {
+  font: inherit;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid rgba(107, 74, 31, 0.4);
+  border-radius: 999px;
+  padding: 0.4rem 1.1rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s, background 0.2s;
+}
+
+#replay:hover { opacity: 1; background: rgba(255, 255, 255, 0.35); }
+#replay:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* floating specks */
+.dust { position: fixed; inset: 0; pointer-events: none; }
+
+.dust span {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 50%;
+  background: #fffdf0;
+  opacity: 0;
+  animation: drift linear infinite;
+}
+
+@keyframes drift {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  15%  { opacity: 0.8; }
+  100% { transform: translate(var(--sway), -105vh); opacity: 0; }
+}
